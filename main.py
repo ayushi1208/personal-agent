@@ -19,7 +19,7 @@ import time
 import schedule
 from dotenv import load_dotenv
 
-from src.agent import run_digest
+from src.workflow import run_digest
 
 load_dotenv()
 

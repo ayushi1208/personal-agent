@@ -87,7 +87,7 @@ personal-agent/
 │   ├── searcher.py     # Fetches & deduplicates articles from RSS feeds
 │   ├── summarizer.py   # Summarizes articles using Groq (Llama 3.3)
 │   ├── emailer.py      # Builds and sends the HTML email via Resend
-│   └── agent.py        # Orchestrates the full pipeline
+│   └── workflow.py     # Orchestrates the full pipeline
 ├── main.py             # Entry point with CLI flags and scheduler
 ├── requirements.txt
 ├── .env.example        # Configuration template
@@ -98,11 +98,13 @@ personal-agent/
 
 | Source | Coverage |
 |---|---|
-| Google News (AI Research) | Broad AI news |
-| Google News (LLMs) | Large language model news |
+| Google News (AI Model Release) | New model launches & benchmarks |
+| Google News (ML Breakthrough) | Research breakthroughs & innovations |
 | ArXiv cs.AI | AI research papers |
 | ArXiv cs.LG | Machine learning papers |
+| ArXiv cs.CL | NLP & language model papers |
 | Hugging Face Blog | Model releases & tutorials |
+| DeepMind Blog | DeepMind research & announcements |
 | MIT Technology Review | AI industry & policy |
-| The Verge - AI | Consumer AI news |
+| TechCrunch - AI | Tech-focused AI news |
 | VentureBeat - AI | AI business & startups |

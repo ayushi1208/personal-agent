@@ -1,5 +1,5 @@
 """
-Main pipeline orchestrator for the AI News Digest agent.
+Main pipeline orchestrator for the AI News Digest.
 Coordinates fetching, summarizing, and emailing the daily digest.
 """
 from __future__ import annotations
@@ -13,7 +13,7 @@ def run_digest(hours: int = 24, max_articles: int = 15) -> None:
     """
     Run the full AI news digest pipeline:
       1. Fetch articles from RSS feeds published in the last `hours` hours.
-      2. Summarize them using Google Gemini.
+      2. Summarize them using Groq.
       3. Send the digest via email.
 
     Args:
@@ -29,7 +29,7 @@ def run_digest(hours: int = 24, max_articles: int = 15) -> None:
 
     print(f"  Found {len(articles)} articles.")
 
-    print("[2/3] Summarizing with Google Gemini...")
+    print("[2/3] Summarizing with Groq...")
     digest = summarize_articles(articles)
     print(f"  Digest ready — {len(digest.get('articles', []))} stories included.")
 

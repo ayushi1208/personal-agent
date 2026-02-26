@@ -10,13 +10,15 @@ from typing import List
 import feedparser
 
 RSS_FEEDS = [
-    ("Google News - AI Research", "https://news.google.com/rss/search?q=artificial+intelligence+research&hl=en-US&gl=US&ceid=US:en"),
-    ("Google News - LLM", "https://news.google.com/rss/search?q=large+language+model&hl=en-US&gl=US&ceid=US:en"),
+    ("Google News - AI Model Release", "https://news.google.com/rss/search?q=AI+model+release+benchmark&hl=en-US&gl=US&ceid=US:en"),
+    ("Google News - ML Breakthrough", "https://news.google.com/rss/search?q=machine+learning+breakthrough+research&hl=en-US&gl=US&ceid=US:en"),
     ("ArXiv cs.AI", "http://rss.arxiv.org/rss/cs.AI"),
     ("ArXiv cs.LG", "http://rss.arxiv.org/rss/cs.LG"),
+    ("ArXiv cs.CL", "http://rss.arxiv.org/rss/cs.CL"),
     ("Hugging Face Blog", "https://huggingface.co/blog/feed.xml"),
+    ("DeepMind Blog", "https://deepmind.google/discover/blog/rss.xml"),
     ("MIT Technology Review - AI", "https://www.technologyreview.com/feed/"),
-    ("The Verge - AI", "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"),
+    ("TechCrunch - AI", "https://techcrunch.com/category/artificial-intelligence/feed/"),
     ("VentureBeat - AI", "https://venturebeat.com/category/ai/feed/"),
 ]
 
