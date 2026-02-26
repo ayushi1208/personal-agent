@@ -1,13 +1,12 @@
 """
-Email sender using Gmail SMTP.
+Email sender using Resend.
 Builds and sends an HTML digest email.
 """
 import os
-import smtplib
 from datetime import datetime
-from email.mime.multipart import MIMEMultipart
-from email.mime.text import MIMEText
 from typing import List
+
+import resend
 
 
 def _build_article_cards(articles: List[dict]) -> str:
@@ -119,39 +118,37 @@ def build_html_email(digest: dict) -> str:
 
 def send_email(digest: dict) -> None:
     """
-    Send the HTML digest email via Gmail SMTP (SSL on port 465).
+    Send the HTML digest email via Resend.
 
     Required environment variables:
-        EMAIL_SENDER    — Gmail address used to send the email.
-        EMAIL_PASSWORD  — Gmail App Password (not your account password).
-        EMAIL_RECIPIENT — Destination email (defaults to EMAIL_SENDER if unset).
+        RESEND_API_KEY  — API key from resend.com.
+        EMAIL_SENDER    — Verified sender address (e.g. onboarding@resend.dev for testing).
+        EMAIL_RECIPIENT — Destination email address.
 
     Args:
         digest: Dict with "overall_summary" and "articles" keys.
     """
+    api_key = os.getenv("RESEND_API_KEY")
     sender = os.getenv("EMAIL_SENDER")
-    password = os.getenv("EMAIL_PASSWORD")
-    recipient = os.getenv("EMAIL_RECIPIENT") or sender
+    recipient = os.getenv("EMAIL_RECIPIENT")
 
-    if not sender or not password:
+    if not api_key or not sender or not recipient:
         raise ValueError(
-            "EMAIL_SENDER and EMAIL_PASSWORD must be set in your .env file.\n"
-            "Use a Gmail App Password — see: https://myaccount.google.com/apppasswords"
+            "RESEND_API_KEY, EMAIL_SENDER, and EMAIL_RECIPIENT must be set in your .env file.\n"
+            "Get a free API key at: https://resend.com"
         )
+
+    resend.api_key = api_key
 
     date_str = datetime.now().strftime("%B %d, %Y")
     subject = f"AI News Digest — {date_str}"
-
-    msg = MIMEMultipart("alternative")
-    msg["Subject"] = subject
-    msg["From"] = sender
-    msg["To"] = recipient
-
     html_body = build_html_email(digest)
-    msg.attach(MIMEText(html_body, "html"))
 
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
-        server.login(sender, password)
-        server.sendmail(sender, recipient, msg.as_string())
+    resend.Emails.send({
+        "from": sender,
+        "to": recipient,
+        "subject": subject,
+        "html": html_body,
+    })
 
     print(f"  Email sent to {recipient}")
